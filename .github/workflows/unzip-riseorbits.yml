@@ -1,0 +1,23 @@
+name: Extract RiseOrbits
+on:
+  push:
+    branches: [main]
+    paths: ['RiseOrbits-AI-Studio.zip']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract verified website archive
+        run: |
+          echo '9976b81ae5546a46ae78bf675bb5153a5929ece5c1ea15ba789f9181867672c3  RiseOrbits-AI-Studio.zip' | sha256sum -c -
+          unzip -oq RiseOrbits-AI-Studio.zip
+          git rm RiseOrbits-AI-Studio.zip
+          if echo '58de3f46bf355fcf24f4042c22d826f50066d5e37a9100f496eac2725ed73c33  RiseOrbits-Website-FIXED-FINAL.zip' | sha256sum --check --status 2>/dev/null; then git rm RiseOrbits-Website-FIXED-FINAL.zip; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -m 'Extract RiseOrbits website for AI Studio'
+          git push origin HEAD:main
