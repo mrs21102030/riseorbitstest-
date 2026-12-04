@@ -1,0 +1,45 @@
+# Rise Orbits
+
+> Rise Orbits is a web development company in Multan, Punjab, Pakistan, founded by Muhammad Rameez (Founder & CEO). We build websites, business software and AI automation for clients in Pakistan and worldwide — including the United States, the UAE, the United Kingdom and Europe. Working hours are Pakistan Standard Time (PKT); international clients are welcome across time zones. Contact: WhatsApp +92 328 7356272, email info@riseorbits.com. Website: https://riseorbits.com
+
+## Services
+
+- Website Development: https://riseorbits.com/web-development
+- Business Software: https://riseorbits.com/business-software
+- AI Automation (including n8n workflows and WhatsApp AI chatbots): https://riseorbits.com/ai-automation
+
+## Service detail pages
+
+- WordPress & WooCommerce Development: https://riseorbits.com/service-wordpress-woocommerce
+- Ecommerce & Online Stores: https://riseorbits.com/service-ecommerce-online-stores
+- Business & Corporate Websites: https://riseorbits.com/service-business-corporate-websites
+- Landing Page Design & Sales Funnels: https://riseorbits.com/service-landing-page-design-sales-funnels
+- Website Redesign & UI Modernization: https://riseorbits.com/service-website-redesign-ui-modernization
+- Education & LMS Websites: https://riseorbits.com/service-education-lms-websites
+- Website to Android App (WebView APK): https://riseorbits.com/service-website-to-android-app
+- Inventory & Stock Management: https://riseorbits.com/service-inventory-stock-management
+- Clinic & Patient Management: https://riseorbits.com/service-clinic-patient-management
+- Learning Management System (LMS Portal): https://riseorbits.com/service-learning-management-system-lms-portal
+- n8n Workflow Automation: https://riseorbits.com/service-n8n-workflows
+- CRM, Google Sheets & MySQL Sync: https://riseorbits.com/service-crm-google-sheets-mysql-sync
+
+## Pricing (starting prices, PKR)
+
+- Starter website: Rs 85,000 (approx. $300 USD)
+- Business website / store: Rs 185,000 (approx. $660 USD)
+- Premium custom builds: quoted per project
+- Monthly Care Basic: Rs 12,000/month (approx. $43 USD); Monthly Care Growth: Rs 25,000/month (approx. $89 USD)
+- Yearly Care Basic: Rs 120,000/year (approx. $430 USD); Yearly Care Growth: Rs 250,000/year (approx. $890 USD) — 2 months free vs monthly
+- USD figures are approximate, at about Rs 280 per US dollar. All prices are starting prices; every quote is fixed before work begins, with no hidden charges.
+
+## About
+
+- About Rise Orbits: https://riseorbits.com/about
+- Portfolio: https://riseorbits.com/portfolio
+- Blog: https://riseorbits.com/blog
+- Contact: https://riseorbits.com/contact
+
+## Notes
+
+- Rise Orbits sells three services only: website development, business software, and AI automation. It does not sell SEO as a standalone service. Every website we build includes basic technical SEO setup (clean titles and meta, sitemap, fast loading, mobile-friendly design).
+- The agency is based in Multan, Pakistan, and serves clients worldwide.

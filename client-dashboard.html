@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rise Orbits — Client Portal App</title>
+<meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#050914',
+            glass: '#0B1328',
+            royal: '#0450F5',
+            orbit: '#0EBEF6',
+            skyGlow: '#38BDF8'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/space-grotesk-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/marcellus-latin-400-normal.woff2) format('woff2')}
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #050914;
+      color: #E2E8F0;
+      margin: 0;
+      overflow: hidden;
+    }
+    .ro-bg {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(4, 80, 245, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(14, 190, 246, 0.16), transparent 38%),
+        #050914;
+    }
+    .ro-glass {
+      background: rgba(11, 19, 40, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    .ro-btn {
+      background: linear-gradient(135deg, #0450F5 0%, #0EBEF6 100%);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .ro-btn:hover {
+      box-shadow: 0 8px 24px rgba(14, 190, 246, 0.3);
+      transform: translateY(-1px);
+    }
+    .ro-input {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border-radius: 0.75rem;
+      background: #050914;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #fff;
+      font-size: 0.8125rem;
+    }
+    .ro-input:focus { outline: none; border-color: #0EBEF6; }
+    .ro-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #94A3B8;
+      margin-bottom: 0.3rem;
+    }
+    .ro-nav.active {
+      background: linear-gradient(135deg, rgba(4, 80, 245, 0.28), rgba(14, 190, 246, 0.15));
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #fff;
+    }
+    .ro-tab-mob.active { color: #38BDF8; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse-dot { animation: pulseDot 1.8s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.2); border-radius: 999px; }
+  </style>
+<script>try{if(!sessionStorage.getItem('ro_client_auth')){window.location.replace('login.html');}}catch(e){}</script>
+</head>
+<body class="ro-bg h-screen text-slate-200 antialiased">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- MAIN SHELL: FIXED SIDEBAR (DESKTOP) + SCROLLABLE WORKSPACE + NATIVE APK BOTTOM TABS (MOBILE) -->
+  <div class="h-screen w-full overflow-hidden">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 h-screen w-64 bg-[#070D1D]/95 backdrop-blur-xl border-r border-sky-400/15 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="h-16 px-5 shrink-0 flex items-center justify-between border-b border-sky-400/10">
+        <div class="flex items-center gap-2">
+          <img src="assets/images/resources/footer-logo.png" alt="Rise Orbits" class="h-7 w-auto max-w-[132px] object-contain" />
+          <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-cyan-500/20 text-skyGlow border border-sky-400/30">Client</span>
+        </div>
+        <button id="closeSidebarBtn" type="button" aria-label="Close menu" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1.5">
+        <p class="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Client Menu</p>
+        <button type="button" data-view="overview" class="ro-nav active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Overview &amp; Investment</span>
+        </button>
+        <button type="button" data-view="projects" class="ro-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="folder-kanban" class="w-4 h-4"></i><span>Projects &amp; Changes</span></span>
+          <span id="navBadgeProj" class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/20 text-skyGlow font-semibold">3</span>
+        </button>
+        <button type="button" data-view="messages" class="ro-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <span class="flex items-center gap-3"><i data-lucide="message-square" class="w-4 h-4"></i><span>Direct Messages</span></span>
+          <span id="navBadgeMsg" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">Live</span>
+        </button>
+        <button type="button" data-view="profile" class="ro-nav w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 border border-transparent">
+          <i data-lucide="user-circle" class="w-4 h-4"></i><span>My Profile</span>
+        </button>
+      </nav>
+
+      <!-- Direct Quick Contact Card in Sidebar -->
+      <div class="p-3 shrink-0 border-t border-sky-400/10 space-y-2.5">
+        <div class="ro-glass rounded-xl p-2.5 flex items-center gap-2.5">
+          <div id="sbAvatar" class="w-9 h-9 rounded-lg bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs shrink-0 overflow-hidden">HR</div>
+          <div class="min-w-0 flex-1">
+            <p id="sbName" class="text-xs font-semibold text-white truncate">Hamza Raza</p>
+            <p id="sbCompany" class="text-[10px] text-sky-400 truncate">Nexora Technologies</p>
+          </div>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+        </div>
+        <button id="signOutBtn" type="button" class="w-full py-1.5 px-3 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-rose-500/20 border border-white/10 flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="lg:ml-64 h-screen flex flex-col overflow-hidden">
+      <!-- TOPBAR -->
+      <header class="h-16 shrink-0 px-4 sm:px-6 flex items-center justify-between border-b border-sky-400/10 bg-[#070D1D]/85 backdrop-blur-xl">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="openSidebarBtn" type="button" aria-label="Menu" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-white"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="text-sm sm:text-base font-bold text-white truncate">Overview &amp; Investment</h1>
+            <p id="pageSub" class="text-[11px] text-slate-400 truncate hidden sm:block">Your total spend, active projects &amp; direct contact with Rise Orbits</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="topRequestChangeBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 transition flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Request Change</span><span class="sm:hidden">Change</span>
+          </button>
+          <button type="button" id="topChatBtn" class="ro-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i><span>Contact Team</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- INDEPENDENTLY SCROLLABLE MAIN CONTENT -->
+      <main id="mainScroll" class="flex-1 overflow-y-auto p-4 sm:p-6 pb-24 lg:pb-8">
+        <div id="mainContent" class="max-w-5xl mx-auto"></div>
+      </main>
+
+      <!-- NATIVE ANDROID APK BOTTOM NAVIGATION BAR (4 CLEAN TABS) -->
+      <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-[#070D1D]/95 backdrop-blur-xl border-t border-sky-400/15 grid grid-cols-4 px-2">
+        <button type="button" data-view="overview" class="ro-tab-mob active flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="layout-dashboard" class="w-5 h-5"></i><span>Home</span>
+        </button>
+        <button type="button" data-view="projects" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="folder-kanban" class="w-5 h-5"></i><span>Projects</span>
+        </button>
+        <button type="button" data-view="messages" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="message-square" class="w-5 h-5"></i><span>Chat</span>
+        </button>
+        <button type="button" data-view="profile" class="ro-tab-mob flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-slate-400">
+          <i data-lucide="user-circle" class="w-5 h-5"></i><span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY (REQUEST CHANGE / PROJECT DETAILS) -->
+  <div id="modalOverlay" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg ro-glass rounded-2xl border border-sky-400/25 shadow-2xl overflow-hidden fade-in max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
+        <h3 id="modalTitle" class="text-sm font-bold text-white">Modal</h3>
+        <button id="modalCloseBtn" type="button" class="p-1 rounded-lg text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-6 right-4 z-[120] hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B1736] border border-sky-400/40 text-xs font-semibold text-white shadow-xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <script>
+    const state = {
+      activeView: 'overview',
+      selectedProjectId: 'PRJ-01',
+      projectFilter: 'All',
+      pendingAttachment: null,
+      client: {
+        name: 'Hamza Raza',
+        company: 'Nexora Technologies',
+        email: 'hamza@nexoratech.io',
+        phone: '+92 300 4829104',
+        whatsapp: '+92 300 4829104',
+        city: 'Multan, Pakistan',
+        password: 'Client@2026',
+        avatarDataUrl: '',
+        appVersion: 'v2.4.1 (Android APK)'
+      },
+      agencyContact: {
+        manager: 'Muhammad Rameez (Rise Orbits)',
+        phone: '+92 328 7356272',
+        whatsapp: '+92 328 7356272',
+        email: 'info@riseorbits.com'
+      },
+      projects: [
+        {
+          id: 'PRJ-01',
+          name: 'Nexora E-Commerce Web & Android App',
+          category: 'Web & Mobile App',
+          status: 'In Progress',
+          progress: 82,
+          investment: 12500,
+          paid: 11300,
+          due: 1200,
+          startDate: '2026-09-10',
+          deliveryDate: '2026-12-15',
+          summary: 'Custom React storefront, admin panel, and Android WebView APK with order tracking and Stripe/JazzCash checkout.',
+          changes: [
+            { id: 'CH-104', date: '2026-12-01', title: 'Mobile Product Gallery Slider Optimization', details: 'Adjusted single-card swipe layout and faster lazy image loading for Android APK.', cost: 0, status: 'Completed' },
+            { id: 'CH-103', date: '2026-11-22', title: 'Add WhatsApp Quick Order Button', details: 'Added floating WhatsApp checkout button on product detail pages.', cost: 350, status: 'Completed' },
+            { id: 'CH-102', date: '2026-11-10', title: 'Multi-Currency Switcher (PKR / USD)', details: 'Live currency switcher in header and checkout summary.', cost: 500, status: 'In Progress' }
+          ]
+        },
+        {
+          id: 'PRJ-02',
+          name: 'Website Speed & Performance Boost',
+          category: 'Web Performance',
+          status: 'Completed',
+          progress: 100,
+          investment: 3400,
+          paid: 3400,
+          due: 0,
+          startDate: '2026-07-05',
+          deliveryDate: '2026-08-20',
+          summary: 'Schema JSON-LD setup, Lighthouse 98+ speed optimization, sitemap indexing, and GA4 conversion tracking.',
+          changes: [
+            { id: 'CH-202', date: '2026-08-18', title: 'FAQ Schema Added to Service Pages', details: 'Implemented structured FAQPage JSON-LD across all 6 core landing pages.', cost: 0, status: 'Completed' },
+            { id: 'CH-201', date: '2026-08-04', title: 'Image WebP Compression & Caching', details: 'Reduced mobile page load time from 4.1s down to 1.2s.', cost: 0, status: 'Completed' }
+          ]
+        },
+        {
+          id: 'PRJ-03',
+          name: 'Custom Invoice & Client Notification Module',
+          category: 'Backend & Automation',
+          status: 'Completed',
+          progress: 100,
+          investment: 2500,
+          paid: 2500,
+          due: 0,
+          startDate: '2026-05-12',
+          deliveryDate: '2026-06-14',
+          summary: 'Automated PDF receipt generator and email/push status alerts whenever an order or milestone updates.',
+          changes: [
+            { id: 'CH-301', date: '2026-06-10', title: 'Branded Dark-Header PDF Invoice Template', details: 'Updated PDF invoice layout with Nexora logo and tax breakdown.', cost: 200, status: 'Completed' }
+          ]
+        }
+      ],
+      messages: [
+        { id: 'M-1', sender: 'team', name: 'Rise Orbits Team', time: 'Yesterday, 06:15 PM', text: 'Assalam-o-Alaikum Hamza! Your Mobile Product Gallery Slider update is live now. Please test it on your Android app and let us know if anything else needs tweaking.' },
+        { id: 'M-2', sender: 'client', name: 'You', time: 'Yesterday, 07:02 PM', text: 'Checked it on mobile — looks super smooth now! Also please share the timeline for the PKR/USD currency switcher.' },
+        { id: 'M-3', sender: 'team', name: 'Rise Orbits Team', time: 'Today, 11:30 AM', text: 'The PKR/USD currency switcher is in final QA testing and will go live by Thursday. Feel free to drop any new change request here anytime!' }
+      ]
+    };
+
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function fmtMoney(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US');
+    }
+    function getInitials(name) {
+      const p = (name || 'CL').trim().split(/\s+/);
+      return ((p[0]?.[0] || '') + (p[1]?.[0] || p[0]?.[1] || '')).toUpperCase();
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(window.__ct);
+      window.__ct = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2800);
+    }
+    function statusBadge(s) {
+      const m = {
+        'Completed': 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+        'In Progress': 'bg-sky-500/15 text-skyGlow border-sky-400/30',
+        'Pending Review': 'bg-amber-500/15 text-amber-300 border-amber-400/30'
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap ${m[s] || 'bg-white/10 text-slate-300 border-white/15'}">${esc(s)}</span>`;
+    }
+    function getTotals() {
+      const totalInvestment = state.projects.reduce((a, p) => a + p.investment, 0);
+      const totalPaid = state.projects.reduce((a, p) => a + p.paid, 0);
+      const totalDue = state.projects.reduce((a, p) => a + p.due, 0);
+      const totalChanges = state.projects.reduce((a, p) => a + p.changes.length, 0);
+      const completedProj = state.projects.filter(p => p.status === 'Completed').length;
+      return { totalInvestment, totalPaid, totalDue, totalChanges, completedProj };
+    }
+    function syncClientIdentity() {
+      const av = document.getElementById('sbAvatar');
+      if (av) av.innerHTML = state.client.avatarDataUrl ? `<img src="${state.client.avatarDataUrl}" class="w-full h-full object-cover"/>` : getInitials(state.client.name);
+      document.getElementById('sbName').textContent = state.client.name;
+      document.getElementById('sbCompany').textContent = state.client.company;
+      document.getElementById('navBadgeProj').textContent = state.projects.length;
+    }
+
+    // =========================================================================
+    // VIEW 1: OVERVIEW & INVESTMENT SUMMARY
+    // =========================================================================
+    function renderOverview() {
+      const t = getTotals();
+      const recentChanges = state.projects.flatMap(p => p.changes.map(c => ({ ...c, projectName: p.name, projectId: p.id })))
+        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+
+      return `
+        <div class="fade-in space-y-5">
+          <!-- Welcome Banner -->
+          <div class="ro-glass rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-sky-400/20">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 mb-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span> Connected to Rise Orbits Team
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white">Welcome back, ${esc(state.client.name)}</h2>
+              <p class="text-xs text-slate-400 mt-0.5">${esc(state.client.company)} · Track your total investment, project milestones &amp; requested changes.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-open-change class="px-3.5 py-2 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20 transition">+ Request Change</button>
+              <button type="button" data-jump="messages" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white">Message Team</button>
+            </div>
+          </div>
+
+          <!-- 4 Clean KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Total Investment</span>
+                <i data-lucide="wallet" class="w-4 h-4 text-skyGlow"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">${fmtMoney(t.totalInvestment)}</p>
+              <p class="text-[11px] text-emerald-300 mt-1">${fmtMoney(t.totalPaid)} Paid</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">My Projects</span>
+                <i data-lucide="folder-kanban" class="w-4 h-4 text-orbit"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">${state.projects.length}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${t.completedProj} Completed · ${state.projects.length - t.completedProj} Active</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Changes / Updates</span>
+                <i data-lucide="git-pull-request" class="w-4 h-4 text-violet-300"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold text-white">${t.totalChanges}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Logged across all projects</p>
+            </div>
+            <div class="ro-glass rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-semibold text-slate-400">Remaining Balance</span>
+                <i data-lucide="credit-card" class="w-4 h-4 ${t.totalDue > 0 ? 'text-amber-300' : 'text-emerald-400'}"></i>
+              </div>
+              <p class="text-xl sm:text-2xl font-extrabold ${t.totalDue > 0 ? 'text-amber-300' : 'text-emerald-300'}">${fmtMoney(t.totalDue)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">${t.totalDue > 0 ? 'Due on final delivery' : 'All settled'}</p>
+            </div>
+          </div>
+
+          <!-- Projects Investment Breakdown -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Your Projects &amp; Investment</h3>
+              <button type="button" data-jump="projects" class="text-xs font-semibold text-skyGlow hover:underline">View All &amp; Changes &rarr;</button>
+            </div>
+            <div class="space-y-3">
+              ${state.projects.map(p => `
+                <div data-view-proj="${p.id}" class="p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 cursor-pointer transition">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p class="text-sm font-bold text-white">${esc(p.name)}</p>
+                      <p class="text-[11px] text-slate-400 mt-0.5">${esc(p.category)} · ${p.changes.length} Change(s) Logged · Delivery: ${esc(p.deliveryDate)}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="text-right">
+                        <p class="text-sm font-extrabold text-white">${fmtMoney(p.investment)}</p>
+                        <p class="text-[10px] ${p.due > 0 ? 'text-amber-300' : 'text-emerald-300'}">${p.due > 0 ? fmtMoney(p.due) + ' Due' : 'Paid in Full'}</p>
+                      </div>
+                      ${statusBadge(p.status)}
+                    </div>
+                  </div>
+                  <div class="mt-3 flex items-center gap-3">
+                    <div class="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-royal to-orbit" style="width:${p.progress}%"></div></div>
+                    <span class="text-[11px] font-semibold text-skyGlow">${p.progress}%</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Recent Changes & Updates -->
+          <div class="ro-glass rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white">Recent Changes &amp; Revisions</h3>
+              <button type="button" data-open-change class="text-xs font-semibold text-skyGlow hover:underline">+ New Request</button>
+            </div>
+            <div class="divide-y divide-white/5">
+              ${recentChanges.map(c => `
+                <div class="py-3 flex flex-wrap items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-white">${esc(c.title)}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.projectName)} · ${esc(c.date)}</p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-semibold ${c.cost > 0 ? 'text-skyGlow' : 'text-slate-400'}">${c.cost > 0 ? fmtMoney(c.cost) : 'Included'}</span>
+                    ${c.priority ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">${esc(c.priority)} Priority</span>` : ''} ${statusBadge(c.status)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: MY PROJECTS & ALL CHANGES HISTORY
+    // =========================================================================
+    function renderProjectsView() {
+      const filtered = state.projectFilter === 'All' ? state.projects : state.projects.filter(p => p.status === state.projectFilter);
+      const selected = state.projects.find(p => p.id === state.selectedProjectId) || state.projects[0];
+
+      return `
+        <div class="fade-in space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              ${['All', 'In Progress', 'Completed'].map(f => `
+                <button type="button" data-pfilter="${f}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${state.projectFilter === f ? 'bg-royal/25 border-sky-400/40 text-white' : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white'}">${f}</button>
+              `).join('')}
+            </div>
+            <button type="button" data-open-change class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Request New Change
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Project List -->
+            <div class="lg:col-span-5 space-y-3">
+              ${filtered.map(p => `
+                <button type="button" data-select-proj="${p.id}" class="w-full text-left ro-glass rounded-2xl p-4 transition border ${selected && selected.id === p.id ? 'border-sky-400/50 bg-royal/15' : 'border-white/10 hover:border-sky-400/30'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-sm font-bold text-white">${esc(p.name)}</p>
+                    ${statusBadge(p.status)}
+                  </div>
+                  <p class="text-[11px] text-slate-400 mt-1">${esc(p.category)} · Started ${esc(p.startDate)}</p>
+                  <div class="mt-3 flex items-center justify-between text-xs">
+                    <span class="font-extrabold text-white">${fmtMoney(p.investment)}</span>
+                    <span class="text-skyGlow font-semibold">${p.changes.length} Changes</span>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Selected Project Details & Changes Timeline -->
+            ${selected ? `
+            <div class="lg:col-span-7 ro-glass rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-white/10">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-skyGlow">${esc(selected.category)}</span>
+                  <h2 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${esc(selected.name)}</h2>
+                  <p class="text-xs text-slate-400 mt-1">${esc(selected.summary)}</p>
+                </div>
+                ${statusBadge(selected.status)}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Total Cost</p>
+                  <p class="text-sm sm:text-base font-extrabold text-white mt-0.5">${fmtMoney(selected.investment)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Paid</p>
+                  <p class="text-sm sm:text-base font-extrabold text-emerald-300 mt-0.5">${fmtMoney(selected.paid)}</p>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[10px] text-slate-400 uppercase">Balance</p>
+                  <p class="text-sm sm:text-base font-extrabold ${selected.due > 0 ? 'text-amber-300' : 'text-emerald-300'} mt-0.5">${fmtMoney(selected.due)}</p>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Changes &amp; Revisions History (${selected.changes.length})</h3>
+                  <button type="button" data-open-change="${selected.id}" class="text-xs font-semibold text-skyGlow hover:underline">+ Add Change</button>
+                </div>
+                <div class="space-y-2.5">
+                  ${selected.changes.map(c => `
+                    <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <p class="text-xs font-bold text-white">${esc(c.title)}</p>
+                        ${c.priority ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">${esc(c.priority)} Priority</span>` : ''} ${statusBadge(c.status)}
+                      </div>
+                      <p class="text-[11px] text-slate-300 leading-relaxed">${esc(c.details)}</p>
+                      <div class="flex items-center justify-between pt-1 text-[10px] text-slate-400">
+                        <span>Date: ${esc(c.date)}</span>
+                        <span class="font-semibold ${c.cost > 0 ? 'text-skyGlow' : 'text-emerald-300'}">${c.cost > 0 ? 'Add-on: ' + fmtMoney(c.cost) : 'Included in Package'}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: DIRECT MESSAGES & CONTACT RISE ORBITS
+    // =========================================================================
+    function renderMessagesView() {
+      return `
+        <div class="fade-in space-y-4">
+          <!-- Quick Direct Contact Strip -->
+          <div class="ro-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xs">RO</div>
+              <div>
+                <p class="text-sm font-bold text-white">${esc(state.agencyContact.manager)}</p>
+                <p class="text-[11px] text-emerald-300 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span> Online · Direct Client Support</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="tel:${esc(state.agencyContact.phone.replace(/\s+/g,''))}" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 inline-flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-skyGlow"></i> Call</a>
+              <a href="mailto:${esc(state.agencyContact.email)}" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 inline-flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-skyGlow"></i> Email</a>
+              <button type="button" id="copyWaBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 inline-flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp</button>
+            </div>
+          </div>
+
+          <!-- Live Chat Box -->
+          <div class="ro-glass rounded-2xl overflow-hidden flex flex-col" style="height: calc(100vh - 270px); min-height: 360px;">
+            <div id="chatThread" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+              ${state.messages.map(m => `
+                <div class="flex flex-col ${m.sender === 'client' ? 'items-end' : 'items-start'}">
+                  <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-2 ${m.sender === 'client' ? 'bg-gradient-to-br from-royal to-blue-600 text-white rounded-br-sm' : 'bg-white/[0.06] border border-white/10 text-slate-200 rounded-bl-sm'}">
+                    ${m.attachment ? (
+                      m.attachment.kind === 'image'
+                        ? `<img src="${m.attachment.url}" alt="${esc(m.attachment.name)}" class="rounded-xl max-h-56 w-auto max-w-full object-cover border border-white/15" />`
+                        : m.attachment.kind === 'video'
+                        ? `<video src="${m.attachment.url}" controls class="rounded-xl max-h-56 w-full max-w-xs border border-white/15 bg-black"></video>`
+                        : `<a href="${m.attachment.url}" download="${esc(m.attachment.name)}" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-black/25 border border-white/15 hover:bg-black/40 transition"><div class="w-9 h-9 rounded-lg bg-sky-500/20 text-skyGlow flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div><div class="min-w-0 flex-1"><p class="text-xs font-semibold text-white truncate">${esc(m.attachment.name)}</p><p class="text-[10px] text-slate-300">${esc(m.attachment.size || 'Document')} · Download</p></div><i data-lucide="download" class="w-4 h-4 text-skyGlow shrink-0"></i></a>`
+                    ) : ''}
+                    ${m.text ? `<p>${esc(m.text)}</p>` : ''}
+                  </div>
+                  <span class="text-[10px] text-slate-500 mt-1 px-1">${esc(m.name)} · ${esc(m.time)}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="p-3 sm:p-4 border-t border-white/10 bg-[#070D1D]/90 space-y-2">
+              ${state.pendingAttachment ? `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="${state.pendingAttachment.kind === 'image' ? 'image' : state.pendingAttachment.kind === 'video' ? 'video' : 'paperclip'}" class="w-4 h-4 text-skyGlow shrink-0"></i>
+                    <span class="font-semibold text-white truncate">${esc(state.pendingAttachment.name)}</span>
+                    <span class="text-[10px] text-slate-400 shrink-0">(${esc(state.pendingAttachment.size)})</span>
+                  </div>
+                  <button type="button" id="clearClientAttachBtn" class="text-rose-400 hover:text-rose-300 text-xs font-bold px-1.5">&times;</button>
+                </div>
+              ` : ''}
+              <form id="chatForm" class="flex items-center gap-2">
+                <label title="Share Image" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-sky-500/20 border border-white/10 text-skyGlow cursor-pointer transition shrink-0">
+                  <i data-lucide="image" class="w-4 h-4"></i>
+                  <input id="clientAttachImg" type="file" accept="image/*" class="hidden" />
+                </label>
+                <label title="Share Video" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-violet-500/20 border border-white/10 text-violet-300 cursor-pointer transition shrink-0">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                  <input id="clientAttachVid" type="file" accept="video/*" class="hidden" />
+                </label>
+                <label title="Share File / Document" class="p-2.5 rounded-xl bg-white/[0.05] hover:bg-emerald-500/20 border border-white/10 text-emerald-300 cursor-pointer transition shrink-0">
+                  <i data-lucide="paperclip" class="w-4 h-4"></i>
+                  <input id="clientAttachFile" type="file" class="hidden" />
+                </label>
+                <input id="chatInput" type="text" placeholder="Type a message or caption..." class="ro-input !py-2.5 flex-1 min-w-0" autocomplete="off" />
+                <button type="submit" class="ro-btn px-4 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-1.5 shrink-0">
+                  <span class="hidden sm:inline">Send</span><i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 4: SIMPLE CLIENT PROFILE & ACCOUNT
+    // =========================================================================
+    function renderProfileView() {
+      const c = state.client;
+      return `
+        <div class="fade-in max-w-3xl space-y-5">
+          <div class="ro-glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-royal to-orbit flex items-center justify-center text-white font-bold text-xl overflow-hidden border border-white/15">
+                ${c.avatarDataUrl ? `<img src="${c.avatarDataUrl}" class="w-full h-full object-cover"/>` : getInitials(c.name)}
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white">${esc(c.name)}</h2>
+                <p class="text-xs text-skyGlow">${esc(c.company)}</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">${esc(c.appVersion)}</p>
+              </div>
+            </div>
+            <label class="ro-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i> Update Photo
+              <input id="cAvatarUp" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div class="ro-glass rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+              <h3 class="text-sm font-bold text-white">Account &amp; Contact Details</h3>
+              <button type="button" id="saveClientProfBtn" class="ro-btn px-4 py-2 rounded-xl text-xs font-semibold text-white">Save Changes</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label class="ro-label">Full Name</label><input id="cpName" value="${esc(c.name)}" class="ro-input" /></div>
+              <div><label class="ro-label">Company / Business</label><input id="cpCompany" value="${esc(c.company)}" class="ro-input" /></div>
+              <div><label class="ro-label">Login Email</label><input id="cpEmail" type="email" value="${esc(c.email)}" class="ro-input" /></div>
+              <div><label class="ro-label">Phone / WhatsApp</label><input id="cpPhone" type="tel" value="${esc(c.phone)}" class="ro-input" /></div>
+              <div class="sm:col-span-2"><label class="ro-label">City / Location</label><input id="cpCity" value="${esc(c.city)}" class="ro-input" /></div>
+            </div>
+          </div>
+
+          <div class="ro-glass rounded-2xl p-5 space-y-3.5">
+            <h3 class="text-sm font-bold text-white pb-2 border-b border-white/10">Change Password</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div><label class="ro-label">Current Password</label><input id="cpCurPwd" type="password" placeholder="Enter current password" class="ro-input" /></div>
+              <div><label class="ro-label">New Password</label><input id="cpNewPwd" type="password" placeholder="Min 8 characters" class="ro-input" /></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" id="saveClientPwdBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-skyGlow border border-sky-400/30 bg-sky-500/10 hover:bg-sky-500/20">Update Password</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MODAL: REQUEST A NEW CHANGE / REVISION
+    // =========================================================================
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      const m = document.getElementById('modalOverlay');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal() {
+      const m = document.getElementById('modalOverlay');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openRequestChangeModal(preselectId) {
+      const pid = preselectId || state.selectedProjectId || state.projects[0].id;
+      openModal('Request a Project Change / Update', `
+        <form id="reqChangeForm" class="space-y-3.5">
+          <div>
+            <label class="ro-label">Select Project</label>
+            <select id="rcProjId" class="ro-input">
+              ${state.projects.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="ro-label">Change Title</label>
+            <input id="rcTitle" required placeholder="e.g. Update homepage banner or add new payment option" class="ro-input" />
+          </div>
+          <div>
+            <label class="ro-label">Priority</label>
+            <select id="rcPriority" class="ro-input">
+              <option>Normal</option>
+              <option>Low</option>
+              <option>High</option>
+              <option>Urgent</option>
+            </select>
+          </div>
+          <div>
+            <label class="ro-label">Details / What Needs Changing</label>
+            <textarea id="rcDetails" rows="4" required placeholder="Describe clearly what you want updated or fixed..." class="ro-input"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" id="rcCancel" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 border border-white/10">Cancel</button>
+            <button type="submit" class="ro-btn px-4 py-2 rounded-xl text-xs font-bold text-white">Submit Request</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('rcCancel').addEventListener('click', closeModal);
+      document.getElementById('reqChangeForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const proj = state.projects.find(p => p.id === document.getElementById('rcProjId').value);
+        if (!proj) return;
+        const title = document.getElementById('rcTitle').value.trim();
+        const details = document.getElementById('rcDetails').value.trim();
+        proj.changes.unshift({
+          id: 'CH-' + (400 + Math.floor(Math.random() * 500)),
+          date: '2026-12-02',
+          title,
+          details,
+          priority: document.getElementById('rcPriority').value,
+          cost: 0,
+          status: 'Pending Review'
+        });
+        state.selectedProjectId = proj.id;
+        state.activeView = 'projects';
+        closeModal();
+        render();
+        showToast('Change request submitted to Rise Orbits team!');
+      });
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT BINDING
+    // =========================================================================
+    const viewMeta = {
+      overview: ['Overview & Investment', 'Your total spend, active projects & direct contact with Rise Orbits'],
+      projects: ['My Projects & Changes', 'Inspect each project, payment summary & every requested change'],
+      messages: ['Direct Messages', 'Stay in touch directly with the Rise Orbits team'],
+      profile: ['My Profile', 'Manage your account details, phone & password']
+    };
+
+    function render() {
+      const [t, s] = viewMeta[state.activeView] || viewMeta.overview;
+      document.getElementById('pageTitle').textContent = t;
+      document.getElementById('pageSub').textContent = s;
+      document.querySelectorAll('.ro-nav[data-view], .ro-tab-mob[data-view]').forEach(el => {
+        el.classList.toggle('active', el.dataset.view === state.activeView);
+      });
+
+      const mc = document.getElementById('mainContent');
+      if (state.activeView === 'overview') mc.innerHTML = renderOverview();
+      else if (state.activeView === 'projects') mc.innerHTML = renderProjectsView();
+      else if (state.activeView === 'messages') mc.innerHTML = renderMessagesView();
+      else if (state.activeView === 'profile') mc.innerHTML = renderProfileView();
+
+      syncClientIdentity();
+      lucide.createIcons();
+      bindViewEvents();
+    }
+
+    function bindViewEvents() {
+      document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
+        state.activeView = b.dataset.jump;
+        document.getElementById('mainScroll').scrollTop = 0;
+        render();
+      }));
+      document.querySelectorAll('[data-open-change]').forEach(b => b.addEventListener('click', () => openRequestChangeModal(b.dataset.openChange)));
+      document.querySelectorAll('[data-view-proj]').forEach(el => el.addEventListener('click', () => {
+        state.selectedProjectId = el.dataset.viewProj;
+        state.activeView = 'projects';
+        document.getElementById('mainScroll').scrollTop = 0;
+        render();
+      }));
+      document.querySelectorAll('[data-select-proj]').forEach(el => el.addEventListener('click', () => {
+        state.selectedProjectId = el.dataset.selectProj;
+        render();
+      }));
+      document.querySelectorAll('[data-pfilter]').forEach(b => b.addEventListener('click', () => {
+        state.projectFilter = b.dataset.pfilter;
+        render();
+      }));
+
+      function bindClientAttach(id, kind) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('change', e => {
+          const f = e.target.files[0]; if (!f) return;
+          const sz = f.size > 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+          const url = URL.createObjectURL(f);
+          state.pendingAttachment = { kind, name: f.name, size: sz, url };
+          render();
+        });
+      }
+      bindClientAttach('clientAttachImg', 'image');
+      bindClientAttach('clientAttachVid', 'video');
+      bindClientAttach('clientAttachFile', 'file');
+      const clrCAtt = document.getElementById('clearClientAttachBtn');
+      if (clrCAtt) clrCAtt.addEventListener('click', () => { state.pendingAttachment = null; render(); });
+
+      const chatForm = document.getElementById('chatForm');
+      if (chatForm) {
+        const thread = document.getElementById('chatThread');
+        if (thread) thread.scrollTop = thread.scrollHeight;
+        chatForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('chatInput');
+          const txt = inp.value.trim();
+          if (!txt && !state.pendingAttachment) return;
+          const now = new Date();
+          const tm = `Today, ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+          state.messages.push({ id: 'M-' + Date.now(), sender: 'client', name: 'You', time: tm, text: txt, attachment: state.pendingAttachment });
+          state.pendingAttachment = null;
+          render();
+          showToast('Sent to Rise Orbits team');
+        });
+      }
+      const copyWa = document.getElementById('copyWaBtn');
+      if (copyWa) copyWa.addEventListener('click', () => {
+        const num = state.agencyContact.whatsapp;
+        if (navigator.clipboard) navigator.clipboard.writeText(num).catch(() => {});
+        showToast(`WhatsApp: ${num} copied`);
+      });
+
+      const avUp = document.getElementById('cAvatarUp');
+      if (avUp) avUp.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => { state.client.avatarDataUrl = ev.target.result; render(); showToast('Profile photo updated'); };
+        r.readAsDataURL(f);
+      });
+      const saveProf = document.getElementById('saveClientProfBtn');
+      if (saveProf) saveProf.addEventListener('click', () => {
+        state.client.name = document.getElementById('cpName').value.trim() || state.client.name;
+        state.client.company = document.getElementById('cpCompany').value.trim();
+        state.client.email = document.getElementById('cpEmail').value.trim() || state.client.email;
+        state.client.phone = document.getElementById('cpPhone').value.trim();
+        state.client.city = document.getElementById('cpCity').value.trim();
+        render();
+        showToast('Profile updated');
+      });
+      const savePwd = document.getElementById('saveClientPwdBtn');
+      if (savePwd) savePwd.addEventListener('click', () => {
+        const cur = document.getElementById('cpCurPwd').value;
+        const nw = document.getElementById('cpNewPwd').value;
+        if (cur !== state.client.password) { showToast('Current password does not match'); return; }
+        if (nw.length < 8) { showToast('New password must be at least 8 characters'); return; }
+        state.client.password = nw;
+        render();
+        showToast('Password updated successfully');
+      });
+    }
+
+    // Global Controls
+    const sb = document.getElementById('sidebar'), bd = document.getElementById('sidebarBackdrop');
+    const openSb = () => { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); };
+    const closeSb = () => { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); };
+    document.getElementById('openSidebarBtn').addEventListener('click', openSb);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeSb);
+    bd.addEventListener('click', closeSb);
+    document.querySelectorAll('.ro-nav[data-view], .ro-tab-mob[data-view]').forEach(b => b.addEventListener('click', () => {
+      state.activeView = b.dataset.view;
+      closeSb();
+      document.getElementById('mainScroll').scrollTop = 0;
+      render();
+    }));
+    document.getElementById('topRequestChangeBtn').addEventListener('click', () => openRequestChangeModal());
+    document.getElementById('topChatBtn').addEventListener('click', () => { state.activeView = 'messages'; document.getElementById('mainScroll').scrollTop = 0; render(); });
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    // Sign Out (Uses main website login.html / sign-up.html flow)
+    document.getElementById('signOutBtn').addEventListener('click', () => {
+      closeSb();
+      showToast('Signing out...'); try{sessionStorage.removeItem('ro_client_auth');}catch(e){} setTimeout(() => { window.location.href = 'login.html'; }, 400);
+    });
+
+    render();
+  </script>
+</body>
+</html>

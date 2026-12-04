@@ -1,0 +1,90 @@
+# Rise Orbits
+
+> Rise Orbits is a web development company in Multan, Punjab, Pakistan, founded by Muhammad Rameez (Founder & CEO). We build websites, business software and AI automation for clients in Pakistan and worldwide — including the United States, the UAE, the United Kingdom and Europe. Working hours are Pakistan Standard Time (PKT); international clients are welcome across time zones. Contact: WhatsApp +92 328 7356272, email info@riseorbits.com. Website: https://riseorbits.com
+
+## Services
+
+- Website Development: https://riseorbits.com/web-development
+- Business Software: https://riseorbits.com/business-software
+- AI Automation (including n8n workflows and WhatsApp AI chatbots): https://riseorbits.com/ai-automation
+
+## Service detail pages
+
+- WordPress & WooCommerce Development: https://riseorbits.com/service-wordpress-woocommerce
+- Ecommerce & Online Stores: https://riseorbits.com/service-ecommerce-online-stores
+- Business & Corporate Websites: https://riseorbits.com/service-business-corporate-websites
+- Landing Page Design & Sales Funnels: https://riseorbits.com/service-landing-page-design-sales-funnels
+- Website Redesign & UI Modernization: https://riseorbits.com/service-website-redesign-ui-modernization
+- Education & LMS Websites: https://riseorbits.com/service-education-lms-websites
+- Website to Android App (WebView APK): https://riseorbits.com/service-website-to-android-app
+- Inventory & Stock Management: https://riseorbits.com/service-inventory-stock-management
+- Clinic & Patient Management: https://riseorbits.com/service-clinic-patient-management
+- Learning Management System (LMS Portal): https://riseorbits.com/service-learning-management-system-lms-portal
+- n8n Workflow Automation: https://riseorbits.com/service-n8n-workflows
+- CRM, Google Sheets & MySQL Sync: https://riseorbits.com/service-crm-google-sheets-mysql-sync
+
+## Pricing (starting prices, PKR)
+
+- Starter website: Rs 85,000 (approx. $300 USD)
+- Business website / store: Rs 185,000 (approx. $660 USD)
+- Premium custom builds: quoted per project
+- Monthly Care Basic: Rs 12,000/month (approx. $43 USD); Monthly Care Growth: Rs 25,000/month (approx. $89 USD)
+- Yearly Care Basic: Rs 120,000/year (approx. $430 USD); Yearly Care Growth: Rs 250,000/year (approx. $890 USD) — 2 months free vs monthly
+- USD figures are approximate, at about Rs 280 per US dollar. All prices are starting prices; every quote is fixed before work begins, with no hidden charges.
+
+## About
+
+- About Rise Orbits: https://riseorbits.com/about
+- Portfolio: https://riseorbits.com/portfolio
+- Blog: https://riseorbits.com/blog
+- Contact: https://riseorbits.com/contact
+
+## Notes
+
+- Rise Orbits sells three services only: website development, business software, and AI automation. It does not sell SEO as a standalone service. Every website we build includes basic technical SEO setup (clean titles and meta, sitemap, fast loading, mobile-friendly design).
+- The agency is based in Multan, Pakistan, and serves clients worldwide.
+
+## Service detail
+
+### Website Development
+
+Rise Orbits builds custom websites (MERN, PHP, Python), WordPress & WooCommerce stores with COD, JazzCash and EasyPaisa payments, business and corporate websites, landing pages and sales funnels for Meta ads, website redesigns with SEO-safe migration, education/LMS websites for schools and academies selling courses, and website-to-Android-app (WebView APK) conversions. Starter websites start at Rs 85,000 (approx. $300 USD); Business builds at Rs 185,000 (approx. $660 USD). Every website includes mobile-first design, basic technical SEO setup, WhatsApp integration and a handover session. Typical Pakistan market range for a business website: PKR 80,000–250,000; for a WooCommerce store: PKR 150,000–500,000 (published Pakistani price guides, December 2026).
+
+### Business Software
+
+Practical systems for Pakistani businesses: inventory & stock management with offline billing, barcode scanning, low-stock alerts and khata (udhaar ledger); clinic & patient management with appointments, records and billing; and learning management system (LMS) portals for staff training with courses, exams and certificates. Business builds start at Rs 185,000 (approx. $660 USD), quoted per scope. Typical Pakistan market range: POS / basic inventory for a single location PKR 120,000–300,000; inventory + accounts multi-user PKR 300,000–700,000 (published Pakistani price guides, December 2026).
+
+### AI Automation
+
+Fixed-scope n8n workflows built in the client's own n8n account — lead capture to CRM to WhatsApp follow-up — plus AI chatbots on websites and WhatsApp, CRM / Google Sheets / MySQL sync, automated invoicing and reports that build themselves. Business builds start at Rs 185,000 (approx. $660 USD) or Premium custom. Typical Pakistan market range for an AI chatbot / calling-agent setup: PKR 175,000–500,000 (published Pakistani price guides, December 2026).
+
+## Support plans
+
+Monthly Care keeps a website updated, backed up and monitored after launch. Basic (Rs 12,000/month, approx. $43 USD): WordPress/plugin & security updates, weekly backups, uptime & security monitoring, 2 small content changes a month, monthly health report, email & WhatsApp support. Growth (Rs 25,000/month, approx. $89 USD): everything in Basic plus daily backups, priority support, 6 small changes a month, monthly performance & speed check, 1 landing-page tweak a quarter. Yearly Care (Basic Rs 120,000/year, approx. $430 USD; Growth Rs 250,000/year, approx. $890 USD) gives 2 months free. Not included in any care plan: redesigns, new pages or features, new integrations, ad spend, third-party licences/subscriptions (domain & hosting billed at cost), and content writing beyond the included changes.
+
+## Portfolio
+
+- NEXA Store — 3D E-Commerce Shop: https://riseorbits.com/portfolio-nexa-store
+- DevConnect — Developer Collaboration Platform: https://riseorbits.com/portfolio-devconnect
+- POS & Billing System: https://riseorbits.com/portfolio-pos-billing-system
+- Clinic Booking System: https://riseorbits.com/portfolio-clinic-booking-system
+- WhatsApp AI Chatbot: https://riseorbits.com/portfolio-whatsapp-ai-chatbot
+- Restaurant Ordering Website: https://riseorbits.com/portfolio-restaurant-ordering-website
+- Education LMS Portal: https://riseorbits.com/portfolio-education-lms-portal
+- Real Estate Property Website: https://riseorbits.com/portfolio-real-estate-property-website
+
+## Blog
+
+- How Much Does a Website Cost in Pakistan in 2026?: https://riseorbits.com/blog-website-cost-pakistan
+- POS Software in Pakistan: https://riseorbits.com/blog-pos-software-pakistan
+- AI Automation for Small Business: https://riseorbits.com/blog-ai-automation-small-business
+- n8n Workflow Automation for Business: https://riseorbits.com/blog-n8n-workflows
+- Ecommerce Website Pakistan — 2026 Cost Guide: https://riseorbits.com/blog-ecommerce-website-pakistan
+- Business Website vs Facebook Page: https://riseorbits.com/blog-business-website-vs-facebook-page
+
+## Contact
+
+- WhatsApp: +92 328 7356272 (https://wa.me/923287356272)
+- Email: info@riseorbits.com
+- Location: Multan, Punjab, Pakistan
+- Contact page: https://riseorbits.com/contact

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /assets/inc/
+
+Sitemap: https://riseorbits.com/sitemap.xml
